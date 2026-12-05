@@ -61,7 +61,7 @@ jobs:
           cp -r tests examples "$workdir/"
           wheel="$(ls "$PWD"/dist/*.whl)"
           cd "$workdir"
-          for python in 3.10 3.14; do
+          for python in 3.10 3.15; do
             uv run --isolated --no-project -p "$python" --with "$wheel" --with pytest \
               python -c 'import yaml2dot, sys; assert "site-packages" in yaml2dot.__file__, yaml2dot.__file__'
             uv run --isolated --no-project -p "$python" --with "$wheel" --with pytest \

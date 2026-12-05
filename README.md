@@ -50,10 +50,11 @@ into this easy to read graph(after rendering using d3-graphviz):
 
 Before using the YAML to DOT Converter, ensure you have the following dependencies installed:
 
-- Python 3.10(officially tested)
+- Python 3.10 – 3.15 (tested in CI)
 - [NetworkX](https://networkx.github.io/)
 - [PyDot](https://pypi.org/project/pydot/)
-- [Click](https://click.palletsprojects.com/en/8.0.x/)
+- [Click](https://click.palletsprojects.com/)
+- [PyYAML](https://pyyaml.org/)
 
 ### Installation
 
