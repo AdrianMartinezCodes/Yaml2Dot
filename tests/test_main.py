@@ -34,6 +34,7 @@ def test_render_yaml(temp_dir, capfd):
         [f"--input-file={yaml_file}", f"--output-file={dot_file}", "--rankdir=LR"],
     )
 
+    assert result.exit_code == 0, result.output
     assert dot_file.exists()
 
     # Capture the printed output and assert on it
@@ -81,6 +82,7 @@ def test_render_json(temp_dir):
         render_yaml,
         [f"--input-file={json_file}", f"--output-file={dot_file}", "--rankdir=LR"],
     )
+    assert result.exit_code == 0, result.output
     assert dot_file.exists()
 
     # Check if the generated DOT file is valid
@@ -128,6 +130,7 @@ def test_render_json_output(temp_dir):
             "--output-format=json",
         ],
     )
+    assert result.exit_code == 0, result.output
     assert dot_file.exists()
     # Check if the generated JSON file is valid
     with open(dot_file, "r") as f:
@@ -183,7 +186,6 @@ def test_render_yaml_stream(temp_dir, capfd):
     )
 
     # Capture the printed JSON output and assert on it
-    captured = capfd.readouterr()
     parsed_json = json.loads(result.output)
 
     # Check the JSON structure and data
@@ -418,7 +420,7 @@ def test_render_yaml_stream_invalid_input(temp_dir):
         render_yaml,
         [
             f"--input-file={yaml_file}",
-            f"--output-file=-",
+            "--output-file=-",
             "--rankdir=LR",
             "--output-format=json",
         ],
@@ -456,6 +458,7 @@ def test_render_yaml_with_round_robin(temp_dir):
         ],
     )
 
+    assert result.exit_code == 0, result.output
     assert dot_file.exists()
     with open(dot_file, "r") as f:
         dot_contents = f.read()
@@ -491,7 +494,22 @@ def test_render_yaml_with_shape(temp_dir):
         ],
     )
 
+    assert result.exit_code == 0, result.output
     assert dot_file.exists()
     with open(dot_file, "r") as f:
         dot_contents = f.read()
         assert shape in dot_contents
+
+
+def test_render_yaml_dot_to_stdout(temp_dir):
+    yaml_file = temp_dir / "test.yaml"
+    with open(yaml_file, "w") as f:
+        yaml.dump({"key1": "value1"}, f)
+
+    result = CliRunner().invoke(
+        render_yaml, [f"--input-file={yaml_file}", "--output-file=-"]
+    )
+
+    assert result.exit_code == 0, result.output
+    assert result.output.startswith("digraph")
+    assert "key1" in result.output

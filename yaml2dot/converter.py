@@ -1,5 +1,4 @@
 import json
-from typing import Optional, Union
 
 import networkx as nx
 from networkx.readwrite import json_graph
@@ -8,14 +7,14 @@ from yaml2dot.renderer import render
 
 
 def convert_yaml_or_json_to_format(
-    data: Union[dict, None],
-    user_node_attrs: dict = None,
+    data: dict | None,
+    user_node_attrs: dict | None = None,
     output_format: str = "dot",
     rankdir: str = "LR",
     multi_view: bool = False,
     round_robin: bool = False,
     shape: str = "rounded",
-) -> Optional[str]:
+) -> str | None:
     """
     Convert YAML or JSON data to DOT or JSON format.
 
@@ -48,7 +47,7 @@ def convert_yaml_or_json_to_format(
         return pydot_graph.to_string()
     elif output_format == "json":
         # Convert the graph to JSON format
-        json_data = json_graph.node_link_data(nx_graph)
+        json_data = json_graph.node_link_data(nx_graph, edges="links")
         return json.dumps(json_data, indent=2)
 
     return None

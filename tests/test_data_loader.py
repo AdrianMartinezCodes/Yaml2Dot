@@ -1,5 +1,4 @@
 import io
-import json
 import os
 import tempfile
 
@@ -104,12 +103,10 @@ def test_load_yaml_or_json_invalid_json():
     assert data is None
 
 
-def test_load_yaml_or_json_invalid_file_extension():
+def test_load_yaml_or_json_invalid_file_extension(tmp_path):
     # Simulate loading a file with an unsupported extension
-    invalid_file = tempfile.NamedTemporaryFile(delete=False, mode="w", suffix=".txt")
-    invalid_file_path = invalid_file.name
-    invalid_file.close()
+    invalid_file_path = tmp_path / "data.txt"
+    invalid_file_path.write_text("")
 
-    data = load_yaml_or_json(invalid_file_path)
+    data = load_yaml_or_json(str(invalid_file_path))
     assert data is None
-    os.remove(invalid_file_path)

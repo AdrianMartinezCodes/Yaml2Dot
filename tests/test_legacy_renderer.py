@@ -1,4 +1,3 @@
-import filecmp
 import json
 import tempfile
 from pathlib import Path
@@ -7,6 +6,7 @@ import networkx as nx
 import pytest
 import yaml
 
+from tests.dot_utils import assert_dot_equivalent
 from yaml2dot.legacy_renderer import render
 
 
@@ -64,4 +64,4 @@ def test_render_with_example_files(sample_data_file, expected_dot_file):
         pydot_graph.write_raw(str(output_dot_file))
 
         # Compare the generated DOT file with the expected DOT file
-        assert filecmp.cmp(output_dot_file, expected_dot_file, shallow=False)
+        assert_dot_equivalent(output_dot_file, expected_dot_file)

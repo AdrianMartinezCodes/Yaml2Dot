@@ -1,8 +1,9 @@
-import os
-from pathlib import Path
 import json
-import yaml
+from pathlib import Path
+
 import networkx as nx
+import yaml
+
 from yaml2dot.renderer import render
 
 # Define the directory containing the sample YAML and JSON files
@@ -15,7 +16,7 @@ dot_dir = Path("tests/expected-dot-files")
 dot_dir.mkdir(parents=True, exist_ok=True)
 
 # List of sample files (both YAML and JSON)
-file_extensions = [".yaml", ".json",".yml"]
+file_extensions = [".yaml", ".json", ".yml"]
 
 # Loop through the files and generate DOT files
 for file_extension in file_extensions:
@@ -27,12 +28,12 @@ for file_extension in file_extensions:
         if file_extension == ".json":
             with open(data_file, "r") as file:
                 data = json.load(file)
-        elif file_extension in [".yaml",".yml"]:
+        elif file_extension in [".yaml", ".yml"]:
             with open(data_file, "r") as file:
                 data = list(yaml.safe_load_all(file))
         # Render data as a graph
         if data_file.stem == "k8-deployment":
-            nx_graph = render(data,round_robin=True)
+            nx_graph = render(data, round_robin=True)
         else:
             nx_graph = render(data)
 

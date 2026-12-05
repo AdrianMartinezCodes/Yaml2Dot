@@ -22,7 +22,7 @@ from yaml2dot.renderer import render
     type=click.Path(),
     metavar="OUTPUT_FILE",
     required=True,
-    help="Path to the output file. Use '-' for stdout JSON format.",
+    help="Path to the output file. Use '-' to write to stdout.",
 )
 @click.option(
     "--rankdir",
@@ -75,13 +75,16 @@ def render_yaml(
     if data is None:
         return
 
-    nx_graph = render(
-        data,
-        rankdir=rankdir,
-        multi_view=multi_view,
-        round_robin=round_robin,
-        shape=str(shape),
-    )
+    try:
+        nx_graph = render(
+            data,
+            rankdir=rankdir,
+            multi_view=multi_view,
+            round_robin=round_robin,
+            shape=str(shape),
+        )
+    except ValueError as error:
+        raise click.ClickException(str(error)) from error
 
     if output_file != "-":
         output_path = Path(output_file)
@@ -89,14 +92,17 @@ def render_yaml(
 
     if output_format == "dot":
         pydot_graph = nx.drawing.nx_pydot.to_pydot(nx_graph)
-        pydot_graph.write_raw(output_path)
+        if output_file == "-":
+            click.echo(pydot_graph.to_string())
+        else:
+            pydot_graph.write_raw(output_path)
     elif output_format == "json":
         if output_file == "-":
-            json_data = json_graph.node_link_data(nx_graph)
+            json_data = json_graph.node_link_data(nx_graph, edges="links")
             click.echo(json.dumps(json_data, indent=2))
         else:
             with open(output_path, "w") as json_file:
-                json_data = json_graph.node_link_data(nx_graph)
+                json_data = json_graph.node_link_data(nx_graph, edges="links")
                 json.dump(json_data, json_file, indent=2)
 
 

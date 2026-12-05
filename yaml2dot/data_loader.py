@@ -1,12 +1,12 @@
 import json
-from typing import IO, Any, List, Optional, Tuple
+from typing import IO, Any
 
 import yaml
 
 
 def parse_yaml(
     reader: IO[str],
-) -> Tuple[Optional[List[dict]], Optional[yaml.YAMLError]]:
+) -> tuple[list[dict] | None, yaml.YAMLError | None]:
     """
     Parse YAML data from a file-like object and return the parsed dictionaries for all documents
     in the file and any parsing error.
@@ -25,7 +25,7 @@ def parse_yaml(
         return None, error
 
 
-def load_yaml_or_json(file_path: str) -> Optional[Any]:
+def load_yaml_or_json(file_path: str) -> Any | None:
     """
     Load YAML or JSON data from a file and return the parsed dictionaries for YAML or dictionary for JSON.
 

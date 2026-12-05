@@ -6,9 +6,11 @@
 # access to new features and ongoing support.
 # ==============================================================================
 
-from typing import Any, Dict
+from typing import Any
 
 import networkx as nx
+
+from yaml2dot.renderer import check_data_size, dot_safe
 
 
 def create_graph(rankdir: str = "LR") -> nx.MultiDiGraph:
@@ -27,15 +29,11 @@ def create_graph(rankdir: str = "LR") -> nx.MultiDiGraph:
 
 
 def add_node(
-    graph: nx.MultiDiGraph, node_name: str, parent: str, node_attrs: Dict[str, Any]
+    graph: nx.MultiDiGraph, node_name: str, parent: str, node_attrs: dict[str, Any]
 ) -> None:
     """
     Adds a node and an edge to the graph.
     """
-    if ":" in node_name and not (node_name.startswith('"') and node_name.endswith('"')):
-        print(f"Quoting node name: {node_name}")
-        node_name = f'"{node_name}"'
-
     graph.add_node(node_name, label=node_name, **node_attrs)
 
     if parent is not None:
@@ -43,7 +41,7 @@ def add_node(
 
 
 def process_data(
-    data: Any, graph: nx.MultiDiGraph, parent_node: str, node_attrs: Dict[str, Any]
+    data: Any, graph: nx.MultiDiGraph, parent_node: str, node_attrs: dict[str, Any]
 ) -> None:
     """
     Processes the data and adds nodes and edges to the graph.
@@ -67,7 +65,7 @@ def process_data(
 
 
 def render(
-    data: Dict[str, Any], node_attrs: Dict[str, Any] = None, rankdir: str = "LR"
+    data: dict[str, Any], node_attrs: dict[str, Any] | None = None, rankdir: str = "LR"
 ) -> nx.MultiDiGraph:
     """
     Renders a Python dictionary structure into a directed graph using NetworkX.
@@ -79,6 +77,9 @@ def render(
 
     Returns:
     - nx.MultiDiGraph: The resulting directed graph.
+
+    Raises:
+    - ValueError: If the data has a recursive anchor or is too large once aliases expand.
     """
     default_node_attrs = {
         "fontname": "Fira Mono",
@@ -91,6 +92,15 @@ def render(
     }
     final_node_attrs = node_attrs or default_node_attrs
 
+    check_data_size(data)
     graph = create_graph(rankdir)
     process_data(data, graph, None, final_node_attrs)
+
+    # Quote/escape IDs and labels once all edges exist, so parent and child
+    # names stay consistent and untrusted text cannot inject DOT syntax.
+    for node in graph.nodes:
+        graph.nodes[node]["label"] = dot_safe(str(graph.nodes[node]["label"]))
+    mapping = {node: dot_safe(node) for node in graph.nodes if dot_safe(node) != node}
+    if mapping:
+        graph = nx.relabel_nodes(graph, mapping, copy=True)
     return graph
