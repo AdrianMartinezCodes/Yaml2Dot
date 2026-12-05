@@ -197,3 +197,11 @@ pyrightconfig.json
 .vscode/
 
 output/
+# macOS
+.DS_Store
+
+# Local scratch output from running yaml2dot in the repo root
+/*.dot
+/*.json
+/test.txt
+/test.yaml
