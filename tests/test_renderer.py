@@ -10,10 +10,19 @@ import yaml
 from yaml2dot.renderer import render
 
 
-@pytest.fixture(params=[
-    "complex.yaml", "list.yaml", "mixed.yaml", "nested.yaml", "simple.yaml",
-    "small_graph.yaml", "large_graph.yaml", "list.yaml", "k8-deployment.yaml"
-])
+@pytest.fixture(
+    params=[
+        "complex.yaml",
+        "list.yaml",
+        "mixed.yaml",
+        "nested.yaml",
+        "simple.yaml",
+        "small_graph.yaml",
+        "large_graph.yaml",
+        "list.yaml",
+        "k8-deployment.yaml",
+    ]
+)
 def sample_data_file(request):
     examples_dir = Path(__file__).resolve().parent.parent / "examples"
     data_file_path = examples_dir / request.param
@@ -23,17 +32,19 @@ def sample_data_file(request):
 @pytest.fixture
 def expected_dot_file(sample_data_file):
     tests_dir = Path(__file__).resolve().parent
-    expected_dot_path = tests_dir / "expected-dot-files" / f"{Path(sample_data_file).stem}.dot"
+    expected_dot_path = (
+        tests_dir / "expected-dot-files" / f"{Path(sample_data_file).stem}.dot"
+    )
     return str(expected_dot_path)
 
 
 def test_render_with_example_files(sample_data_file, expected_dot_file):
     file_extension = Path(sample_data_file).suffix.lower()
 
-    if file_extension == '.yaml':
+    if file_extension == ".yaml":
         with open(sample_data_file, "r") as data_file:
             data = list(yaml.safe_load_all(data_file))
-    elif file_extension == '.json':
+    elif file_extension == ".json":
         with open(sample_data_file, "r") as data_file:
             data = json.load(data_file)
     else:

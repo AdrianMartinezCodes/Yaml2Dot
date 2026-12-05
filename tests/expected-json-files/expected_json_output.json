@@ -1,0 +1,154 @@
+{
+    "directed": true,
+    "multigraph": true,
+    "graph": {
+      "graph": {
+        "rankdir": "LR"
+      }
+    },
+    "nodes": [
+      {
+        "label": "key1",
+        "fontname": "Fira Mono",
+        "fontsize": "10",
+        "margin": "0.3,0.1",
+        "fillcolor": "#fafafa",
+        "shape": "box",
+        "penwidth": 2.0,
+        "style": "rounded",
+        "id": "key1"
+      },
+      {
+        "label": "value1",
+        "fontname": "Fira Mono",
+        "fontsize": "10",
+        "margin": "0.3,0.1",
+        "fillcolor": "#fafafa",
+        "shape": "box",
+        "penwidth": 2.0,
+        "style": "rounded",
+        "id": "value1"
+      },
+      {
+        "label": "key2",
+        "fontname": "Fira Mono",
+        "fontsize": "10",
+        "margin": "0.3,0.1",
+        "fillcolor": "#fafafa",
+        "shape": "box",
+        "penwidth": 2.0,
+        "style": "rounded",
+        "id": "key2"
+      },
+      {
+        "label": "nested_key",
+        "fontname": "Fira Mono",
+        "fontsize": "10",
+        "margin": "0.3,0.1",
+        "fillcolor": "#fafafa",
+        "shape": "box",
+        "penwidth": 2.0,
+        "style": "rounded",
+        "id": "nested_key"
+      },
+      {
+        "label": "nested_value",
+        "fontname": "Fira Mono",
+        "fontsize": "10",
+        "margin": "0.3,0.1",
+        "fillcolor": "#fafafa",
+        "shape": "box",
+        "penwidth": 2.0,
+        "style": "rounded",
+        "id": "nested_value"
+      },
+      {
+        "label": "key3",
+        "fontname": "Fira Mono",
+        "fontsize": "10",
+        "margin": "0.3,0.1",
+        "fillcolor": "#fafafa",
+        "shape": "box",
+        "penwidth": 2.0,
+        "style": "rounded",
+        "id": "key3"
+      },
+      {
+        "label": "1",
+        "fontname": "Fira Mono",
+        "fontsize": "10",
+        "margin": "0.3,0.1",
+        "fillcolor": "#fafafa",
+        "shape": "box",
+        "penwidth": 2.0,
+        "style": "rounded",
+        "id": "1"
+      },
+      {
+        "label": "2",
+        "fontname": "Fira Mono",
+        "fontsize": "10",
+        "margin": "0.3,0.1",
+        "fillcolor": "#fafafa",
+        "shape": "box",
+        "penwidth": 2.0,
+        "style": "rounded",
+        "id": "2"
+      },
+      {
+        "label": "3",
+        "fontname": "Fira Mono",
+        "fontsize": "10",
+        "margin": "0.3,0.1",
+        "fillcolor": "#fafafa",
+        "shape": "box",
+        "penwidth": 2.0,
+        "style": "rounded",
+        "id": "3"
+      }
+    ],
+    "links": [
+      {
+        "arrowhead": "none",
+        "penwidth": "2.0",
+        "source": "key1",
+        "target": "value1",
+        "key": 0
+      },
+      {
+        "arrowhead": "none",
+        "penwidth": "2.0",
+        "source": "key2",
+        "target": "nested_key",
+        "key": 0
+      },
+      {
+        "arrowhead": "none",
+        "penwidth": "2.0",
+        "source": "nested_key",
+        "target": "nested_value",
+        "key": 0
+      },
+      {
+        "arrowhead": "none",
+        "penwidth": "2.0",
+        "source": "key3",
+        "target": "1",
+        "key": 0
+      },
+      {
+        "arrowhead": "none",
+        "penwidth": "2.0",
+        "source": "key3",
+        "target": "2",
+        "key": 0
+      },
+      {
+        "arrowhead": "none",
+        "penwidth": "2.0",
+        "source": "key3",
+        "target": "3",
+        "key": 0
+      }
+    ]
+  }

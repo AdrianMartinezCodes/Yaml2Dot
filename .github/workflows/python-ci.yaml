@@ -16,17 +16,17 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python-version: ["3.8", "3.9", "3.10", "3.11"]
+        python-version: ["3.10", "3.11","3.12", "3.13", "3.14"]
 
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-    - name: Set up Python
-      uses: actions/setup-python@v4
+    - name: Install uv
+      uses: astral-sh/setup-uv@v7
       with:
         python-version: ${{ matrix.python-version }}
     - name: Install project
-      run: pip install '.[all]'
+      run: uv pip install '.[all]'
     - name: Set pythonpath
       run: echo "PYTHONPATH=$PWD" >> $GITHUB_ENV
     - name: Run tests

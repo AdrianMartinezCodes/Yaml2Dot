@@ -5,17 +5,17 @@ import yaml
 
 
 def parse_yaml(
-        reader: IO[str]
+    reader: IO[str],
 ) -> Tuple[Optional[List[dict]], Optional[yaml.YAMLError]]:
     """
-    Parse YAML data from a file-like object and return the parsed dictionaries for all documents 
+    Parse YAML data from a file-like object and return the parsed dictionaries for all documents
     in the file and any parsing error.
 
     Parameters:
     - reader (IO[str]): A file-like object containing YAML data.
 
     Returns:
-    - Tuple[Optional[List[dict]], Optional[yaml.YAMLError]]: A tuple containing a list of parsed 
+    - Tuple[Optional[List[dict]], Optional[yaml.YAMLError]]: A tuple containing a list of parsed
       dictionaries (or None if there was an error) and any parsing error (or None if parsing was successful).
     """
     try:
@@ -35,17 +35,17 @@ def load_yaml_or_json(file_path: str) -> Optional[Any]:
     Returns:
     - Optional[Any]: The parsed data (list of dictionaries for YAML, dictionary for JSON) or None if there was an error.
     """
-    file_extension = file_path.lower().split('.')[-1]
+    file_extension = file_path.lower().split(".")[-1]
 
-    if file_extension in ('yaml', 'yml'):
-        with open(file_path, 'r') as file:
+    if file_extension in ("yaml", "yml"):
+        with open(file_path, "r") as file:
             parsed_data, error = parse_yaml(file)
             if error:
                 print(f"Error parsing YAML: {error}")
             return parsed_data
-    elif file_extension == 'json':
+    elif file_extension == "json":
         try:
-            with open(file_path, 'r') as file:
+            with open(file_path, "r") as file:
                 return json.load(file)
         except json.JSONDecodeError as error:
             print(f"Error parsing JSON: {error}")

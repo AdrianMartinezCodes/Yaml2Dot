@@ -1,0 +1,5 @@
+{
+    "Key": "key1", "Value": "value1",
+    "Key": "key2", "Value": {"nested_key": "nested_value"},
+    "Key": "key3", "Value": [1, 2, 3]
+}
