@@ -44,7 +44,7 @@ all = [
 ]
 
 [tool.setuptools.packages]
-find = {}
+find = { include = ["yaml2dot*"] }
 
 [tool.coverage.run]
 omit = ["tests/*"]
