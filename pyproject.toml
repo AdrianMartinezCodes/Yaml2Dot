@@ -4,25 +4,26 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yaml2dot"
-version='2.1.1'
+version='2.2.0'
 description= 'Python Yaml to Dot Converter'
-requires-python= '>=3.8'
+requires-python= '>=3.10'
 authors = [
   {name="Adrian Martinez", email="afmartinez1215@gmail.com"}]
 readme = "README.md"
 classifiers = [
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
 dependencies = [
-    "PyYAML",
-    "networkx",
-    "click",
-    "pydot"
+    "PyYAML>=6.0",
+    "networkx>=3.4",
+    "click>=8.1",
+    "pydot>=3.0.1",
 ]
 
 
@@ -32,16 +33,11 @@ Repository = "https://github.com/AdrianMartinezCodes/pythonYaml2Dot.git"
 
 [project.optional-dependencies]
 dev = [
-    "mypy",
-    "flake8",
-    "yapf",
-    "isort",
-    "mypy"
+  "ruff",
 ]
 test = [
     "pytest",
     "coverage",
-    "networkx"
 ]
 all = [
   "yaml2dot[dev,test]"
@@ -54,11 +50,8 @@ find = {}
 omit = ["tests/*"]
 
 [tool.pytest.ini_options]
-asyncio_mode = "auto"
-env_files = [".env.example"]
 testpaths = ["tests"]
-[pytest]
-pythonpath = "."
+pythonpath = ["."]
 
 [project.scripts]
 yaml2dot = "yaml2dot.__main__:render_yaml"

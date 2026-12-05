@@ -1,5 +1,4 @@
 import io
-import json
 import os
 import tempfile
 
@@ -27,7 +26,7 @@ def test_parse_yaml(sample_yaml_content):
     parsed_data, error = parse_yaml(reader)
 
     assert error is None
-    expected = [{'key1': 'value1', 'key2': 'value2'}]
+    expected = [{"key1": "value1", "key2": "value2"}]
     assert parsed_data == expected
 
 
@@ -56,8 +55,7 @@ def temp_yaml_file():
         key1: value1
         key2: value2
     """
-    with tempfile.NamedTemporaryFile(delete=False, mode='w',
-                                     suffix=".yaml") as file:
+    with tempfile.NamedTemporaryFile(delete=False, mode="w", suffix=".yaml") as file:
         file.write(content)
         file_path = file.name
     yield file_path
@@ -68,8 +66,7 @@ def temp_yaml_file():
 def temp_json_file():
     # Create a temporary JSON file with sample content
     content = '{"key1": "value1", "key2": "value2"}'
-    with tempfile.NamedTemporaryFile(delete=False, mode='w',
-                                     suffix=".json") as file:
+    with tempfile.NamedTemporaryFile(delete=False, mode="w", suffix=".json") as file:
         file.write(content)
         file_path = file.name
     yield file_path
@@ -78,15 +75,14 @@ def temp_json_file():
 
 def test_load_yaml_or_json_valid_json(temp_json_file):
     data = load_yaml_or_json(temp_json_file)
-    expected = {'key1': 'value1', 'key2': 'value2'}
+    expected = {"key1": "value1", "key2": "value2"}
     assert data == expected
 
 
 def test_load_yaml_or_json_invalid_yaml():
     # Simulate loading an invalid YAML file
     invalid_yaml = "key1: value1\nkey2: value2\nkey3: value3:"  # Invalid YAML
-    with tempfile.NamedTemporaryFile(delete=False, mode='w',
-                                     suffix=".yaml") as file:
+    with tempfile.NamedTemporaryFile(delete=False, mode="w", suffix=".yaml") as file:
         file.write(invalid_yaml)
         temp_yaml_file = file.name
 
@@ -96,9 +92,10 @@ def test_load_yaml_or_json_invalid_yaml():
 
 def test_load_yaml_or_json_invalid_json():
     # Simulate loading an invalid JSON file
-    invalid_json = '{"key1": "value1", "key2": "value2", "key3": "value3":}'  # Invalid JSON
-    with tempfile.NamedTemporaryFile(delete=False, mode='w',
-                                     suffix=".json") as file:
+    invalid_json = (
+        '{"key1": "value1", "key2": "value2", "key3": "value3":}'  # Invalid JSON
+    )
+    with tempfile.NamedTemporaryFile(delete=False, mode="w", suffix=".json") as file:
         file.write(invalid_json)
         temp_json_file = file.name
 
@@ -106,14 +103,10 @@ def test_load_yaml_or_json_invalid_json():
     assert data is None
 
 
-def test_load_yaml_or_json_invalid_file_extension():
+def test_load_yaml_or_json_invalid_file_extension(tmp_path):
     # Simulate loading a file with an unsupported extension
-    invalid_file = tempfile.NamedTemporaryFile(delete=False,
-                                               mode='w',
-                                               suffix=".txt")
-    invalid_file_path = invalid_file.name
-    invalid_file.close()
+    invalid_file_path = tmp_path / "data.txt"
+    invalid_file_path.write_text("")
 
-    data = load_yaml_or_json(invalid_file_path)
+    data = load_yaml_or_json(str(invalid_file_path))
     assert data is None
-    os.remove(invalid_file_path)
