@@ -57,9 +57,9 @@ Before using the YAML to DOT Converter, ensure you have the following dependenci
 
 ### Installation
 
-The most straightforward way to install is `uv tool install git+https://github.com/AdrianMartinezCodes/Yaml2Dot`.
+The most straightforward way to install is `uv tool install Yaml2Dot`.
 
-If `uv` is not available, try `pipx install git+https://github.com/AdrianMartinezCodes/Yaml2Dot`.
+If `uv` is not available, try `pipx install Yaml2Dot`.
 
 Otherwise, fall back to `pip`:
 
