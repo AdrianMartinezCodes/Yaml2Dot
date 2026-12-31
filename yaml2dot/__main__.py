@@ -73,7 +73,7 @@ def render_yaml(
     data = load_yaml_or_json(input_file)
 
     if data is None:
-        return
+        raise click.exceptions.Exit(1)
 
     try:
         nx_graph = render(
