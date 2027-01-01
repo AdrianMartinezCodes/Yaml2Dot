@@ -56,9 +56,8 @@ def test_render_yaml_invalid_input(temp_dir):
             f"--output-file={temp_dir / 'test.dot'}",
             "--rankdir=LR",
         ],
-        standalone_mode=False,
     )
-    print(result.return_value)
+    assert result.exit_code == 1
     # Check if the result contains the expected error message
     assert "Error" in result.output
     assert not (temp_dir / "test.dot").exists()
@@ -100,11 +99,15 @@ def test_render_json_invalid_input(temp_dir):
     runner = CliRunner()
     result = runner.invoke(
         render_yaml,
-        [f"--input-file={json_file}", "--output-file=test_json.dot", "--rankdir=LR"],
+        [
+            f"--input-file={json_file}",
+            f"--output-file={temp_dir / 'test_json.dot'}",
+            "--rankdir=LR",
+        ],
     )
-    # Check if the result contains the expected error message
+    assert result.exit_code == 1
     assert "Error" in result.output
-    assert not (temp_dir / "test.dot").exists()
+    assert not (temp_dir / "test_json.dot").exists()
 
 
 def test_render_json_output(temp_dir):
